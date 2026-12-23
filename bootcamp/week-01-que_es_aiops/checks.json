@@ -1,0 +1,62 @@
+{
+  "week": "01",
+  "title": "Qué es AIOps: problema, madurez, límites y laboratorio",
+  "checks": [
+    {
+      "id": "domain",
+      "description": "`dominio.json` tiene tu slug, tu recurso y tu operación, y no usa el dominio de los ejemplos",
+      "command": "jq -e '(.slug|test(\"^[a-z][a-z0-9-]*$\")) and (.resource|test(\"^[a-z_]+$\")) and (.operation|test(\"^[a-z_]+$\")) and .slug != \"biblioteca\"' dominio.json",
+      "assert": "exit0",
+      "hint": "3-proyecto/README.md, paso 1"
+    },
+    {
+      "id": "data",
+      "description": "`data/alerts.csv` es el día que corresponde a tu slug, sin cambios",
+      "command": "t=$(mktemp -d); here=$PWD; s=$(jq -r .slug dominio.json); (cd \"$t\" && uv run --no-project --python 3.14 \"$WEEK/3-proyecto/starter/generate_alerts.py\" \"$s\") >/dev/null && cmp \"$t/data/alerts.csv\" \"$here/data/alerts.csv\"; r=$?; rm -r \"$t\"; exit $r",
+      "assert": "exit0",
+      "hint": "3-proyecto/README.md, paso 2"
+    },
+    {
+      "id": "found",
+      "description": "`centinela.py` encuentra los 5 incidentes reales",
+      "command": "uv run centinela.py >/dev/null && uv run --no-project --python 3.14 \"$WEEK/3-proyecto/starter/evaluate.py\" || true",
+      "assert": "stdout~encontrados=5/5",
+      "hint": "2-practicas/04-agrupar-en-incidentes.md, paso 2"
+    },
+    {
+      "id": "no-false",
+      "description": "`centinela.py` no propone ningún incidente falso",
+      "command": "uv run centinela.py >/dev/null && uv run --no-project --python 3.14 \"$WEEK/3-proyecto/starter/evaluate.py\" || true",
+      "assert": "stdout~falsos=0$",
+      "hint": "3-proyecto/README.md, paso 4"
+    },
+    {
+      "id": "root",
+      "description": "El origen probable coincide con el real en los 5 incidentes",
+      "command": "uv run centinela.py >/dev/null && uv run --no-project --python 3.14 \"$WEEK/3-proyecto/starter/evaluate.py\" || true",
+      "assert": "stdout~origen_correcto=5/5",
+      "hint": "3-proyecto/README.md, paso 5"
+    },
+    {
+      "id": "fields",
+      "description": "Cada incidente incluye fin, número de alertas y servicios afectados",
+      "command": "jq -e 'length > 0 and all(.[]; .ended_at >= .started_at and .alert_count >= 3 and (.services | length >= 1 and . == (unique)))' incidents.json",
+      "assert": "exit0",
+      "hint": "3-proyecto/README.md, paso 6"
+    },
+    {
+      "id": "no-leak",
+      "description": "`centinela.py` funciona sin `data/truth.csv`: no mira las respuestas",
+      "command": "t=$(mktemp -d); mkdir \"$t/data\"; cp *.py \"$t/\"; cp data/alerts.csv \"$t/data/\"; here=$PWD; (cd \"$t\" && uv run --no-project --python 3.14 centinela.py) >/dev/null && cmp \"$t/incidents.json\" \"$here/incidents.json\"; r=$?; rm -r \"$t\"; exit $r",
+      "assert": "exit0",
+      "hint": "3-proyecto/README.md, paso 3"
+    },
+    {
+      "id": "report",
+      "description": "`informe.md` tiene tus respuestas en lugar de las instrucciones",
+      "command": "grep -q 'encontrados=' informe.md && ! grep -q '<!--' informe.md && test \"$(wc -w < informe.md)\" -ge 120",
+      "assert": "exit0",
+      "hint": "3-proyecto/README.md, paso 7"
+    }
+  ]
+}

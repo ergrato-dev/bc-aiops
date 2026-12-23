@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 340" role="img" aria-labelledby="t d" font-family="Arial, Helvetica, sans-serif">
+  <title id="t">Niveles de madurez</title>
+  <desc id="d">Escalera de cinco niveles: reactivo, observable, asistido, supervisado y autónomo acotado.</desc>
+  <rect width="900" height="340" fill="#0f172a"/>
+  <rect x="20" y="220" width="164" height="90" rx="8" fill="#1e293b" stroke="#f87171" stroke-width="2"/>
+  <text x="102" y="261" text-anchor="middle" font-size="17" font-weight="700" fill="#e2e8f0">0 Reactivo</text>
+  <text x="102" y="283" text-anchor="middle" font-size="14" fill="#94a3b8">avisa el usuario</text>
+  <rect x="194" y="175" width="164" height="90" rx="8" fill="#1e293b" stroke="#94a3b8" stroke-width="2"/>
+  <text x="276" y="216" text-anchor="middle" font-size="17" font-weight="700" fill="#e2e8f0">1 Observable</text>
+  <text x="276" y="238" text-anchor="middle" font-size="14" fill="#94a3b8">avisan las señales</text>
+  <rect x="368" y="130" width="164" height="90" rx="8" fill="#1e293b" stroke="#38bdf8" stroke-width="2"/>
+  <text x="450" y="162" text-anchor="middle" font-size="17" font-weight="700" fill="#e2e8f0">2 Asistido</text>
+  <text x="450" y="184" text-anchor="middle" font-size="14" fill="#94a3b8">la máquina</text>
+  <text x="450" y="203" text-anchor="middle" font-size="14" fill="#94a3b8">agrupa y sugiere</text>
+  <rect x="542" y="85" width="164" height="90" rx="8" fill="#1e293b" stroke="#fbbf24" stroke-width="2"/>
+  <text x="624" y="117" text-anchor="middle" font-size="17" font-weight="700" fill="#e2e8f0">3 Supervisado</text>
+  <text x="624" y="139" text-anchor="middle" font-size="14" fill="#94a3b8">propone y una</text>
+  <text x="624" y="158" text-anchor="middle" font-size="14" fill="#94a3b8">persona aprueba</text>
+  <rect x="716" y="40" width="164" height="90" rx="8" fill="#1e293b" stroke="#34d399" stroke-width="2"/>
+  <text x="798" y="72" text-anchor="middle" font-size="17" font-weight="700" fill="#e2e8f0">4 Autónomo</text>
+  <text x="798" y="94" text-anchor="middle" font-size="14" fill="#94a3b8">actúa dentro</text>
+  <text x="798" y="113" text-anchor="middle" font-size="14" fill="#94a3b8">de límites</text>
+</svg>

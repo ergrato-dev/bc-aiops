@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 330" role="img" aria-labelledby="t d" font-family="Arial, Helvetica, sans-serif">
+  <title id="t">De alertas a episodios y a un incidente</title>
+  <desc id="d">Tres filas de alertas repetidas se convierten en tres episodios y luego en un solo incidente cuyo origen es la base de datos.</desc>
+  <defs>
+    <marker id="a94a3b8" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#94a3b8"/></marker>
+  </defs>
+  <rect width="900" height="330" fill="#0f172a"/>
+  <text x="150" y="34" text-anchor="middle" font-size="17" fill="#e2e8f0" font-weight="700">alertas</text>
+  <text x="465" y="34" text-anchor="middle" font-size="17" fill="#e2e8f0" font-weight="700">episodios</text>
+  <text x="760" y="34" text-anchor="middle" font-size="17" fill="#e2e8f0" font-weight="700">incidente</text>
+  <circle cx="50" cy="80" r="7" fill="#f87171"/>
+  <circle cx="74" cy="80" r="7" fill="#f87171"/>
+  <circle cx="98" cy="80" r="7" fill="#f87171"/>
+  <circle cx="122" cy="80" r="7" fill="#f87171"/>
+  <circle cx="146" cy="80" r="7" fill="#f87171"/>
+  <circle cx="170" cy="80" r="7" fill="#f87171"/>
+  <circle cx="194" cy="80" r="7" fill="#f87171"/>
+  <circle cx="218" cy="80" r="7" fill="#f87171"/>
+  <circle cx="242" cy="80" r="7" fill="#f87171"/>
+  <polyline points="275,80 338,80" fill="none" stroke="#94a3b8" stroke-width="2.5" marker-end="url(#a94a3b8)"/>
+  <rect x="345" y="55" width="240" height="50" rx="8" fill="#1e293b" stroke="#f87171" stroke-width="2"/>
+  <text x="465" y="86" text-anchor="middle" font-size="17" font-weight="700" fill="#e2e8f0">database sin conexiones</text>
+  <polyline points="585,80 648,140" fill="none" stroke="#94a3b8" stroke-width="2.5" marker-end="url(#a94a3b8)"/>
+  <circle cx="70" cy="165" r="7" fill="#fbbf24"/>
+  <circle cx="94" cy="165" r="7" fill="#fbbf24"/>
+  <circle cx="118" cy="165" r="7" fill="#fbbf24"/>
+  <circle cx="142" cy="165" r="7" fill="#fbbf24"/>
+  <circle cx="166" cy="165" r="7" fill="#fbbf24"/>
+  <circle cx="190" cy="165" r="7" fill="#fbbf24"/>
+  <circle cx="214" cy="165" r="7" fill="#fbbf24"/>
+  <circle cx="238" cy="165" r="7" fill="#fbbf24"/>
+  <polyline points="275,165 338,165" fill="none" stroke="#94a3b8" stroke-width="2.5" marker-end="url(#a94a3b8)"/>
+  <rect x="345" y="140" width="240" height="50" rx="8" fill="#1e293b" stroke="#fbbf24" stroke-width="2"/>
+  <text x="465" y="171" text-anchor="middle" font-size="17" font-weight="700" fill="#e2e8f0">api con errores</text>
+  <polyline points="585,165 648,165" fill="none" stroke="#94a3b8" stroke-width="2.5" marker-end="url(#a94a3b8)"/>
+  <circle cx="90" cy="250" r="7" fill="#fbbf24"/>
+  <circle cx="114" cy="250" r="7" fill="#fbbf24"/>
+  <circle cx="138" cy="250" r="7" fill="#fbbf24"/>
+  <circle cx="162" cy="250" r="7" fill="#fbbf24"/>
+  <circle cx="186" cy="250" r="7" fill="#fbbf24"/>
+  <circle cx="210" cy="250" r="7" fill="#fbbf24"/>
+  <circle cx="234" cy="250" r="7" fill="#fbbf24"/>
+  <polyline points="275,250 338,250" fill="none" stroke="#94a3b8" stroke-width="2.5" marker-end="url(#a94a3b8)"/>
+  <rect x="345" y="225" width="240" height="50" rx="8" fill="#1e293b" stroke="#fbbf24" stroke-width="2"/>
+  <text x="465" y="256" text-anchor="middle" font-size="17" font-weight="700" fill="#e2e8f0">gateway con errores</text>
+  <polyline points="585,250 648,190" fill="none" stroke="#94a3b8" stroke-width="2.5" marker-end="url(#a94a3b8)"/>
+  <rect x="655" y="105" width="215" height="120" rx="8" fill="#1e293b" stroke="#38bdf8" stroke-width="2"/>
+  <text x="762.5" y="152" text-anchor="middle" font-size="17" font-weight="700" fill="#e2e8f0">1 incidente</text>
+  <text x="762.5" y="174" text-anchor="middle" font-size="14" fill="#94a3b8">origen probable:</text>
+  <text x="762.5" y="193" text-anchor="middle" font-size="14" fill="#94a3b8">database</text>
+  <text x="150" y="312" text-anchor="middle" font-size="14" fill="#94a3b8">se unen por repetición</text>
+  <text x="465" y="312" text-anchor="middle" font-size="14" fill="#94a3b8">se unen por cercanía en el tiempo</text>
+</svg>
