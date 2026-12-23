@@ -1,0 +1,97 @@
+{
+  "week": "04",
+  "title": "Linux y redes para operar",
+  "checks": [
+    {
+      "id": "up",
+      "description": "El proyecto arranca sano y `host-collector` queda encendido",
+      "command": "docker compose up -d --build --wait && docker compose ps --status running --services | grep -x host-collector",
+      "assert": "exit0",
+      "hint": "3-proyecto/README.md, paso 4"
+    },
+    {
+      "id": "host-tests",
+      "description": "`host.py` cumple el contrato de pruebas, sin modificarlo",
+      "command": "cmp \"$ROOT/bootcamp/week-04-linux_y_redes_para_operar/3-proyecto/starter/tests/test_host.py\" tests/test_host.py && uv run -q pytest -q tests/test_host.py",
+      "assert": "exit0",
+      "hint": "3-proyecto/README.md, paso 2"
+    },
+    {
+      "id": "samples",
+      "description": "Llegan muestras nuevas y válidas a `host_samples`",
+      "command": "q=\"SELECT count(*) FROM host_samples\" && a=$(docker compose exec -T postgres psql -U centinela -d centinela -XAtc \"$q\") && sleep 35 && b=$(docker compose exec -T postgres psql -U centinela -d centinela -XAtc \"$q\") && [ \"$b\" -gt \"$a\" ] && docker compose exec -T postgres psql -U centinela -d centinela -XAtc \"SELECT 'validas=' || (count(*) >= 2 AND min(memory_percent) > 0 AND min(disk_percent) > 0) FROM (SELECT * FROM host_samples ORDER BY id DESC LIMIT 2) AS s\"",
+      "assert": "stdout~^validas=true$",
+      "hint": "3-proyecto/README.md, paso 4"
+    },
+    {
+      "id": "graceful",
+      "description": "`host-collector` se detiene en orden, con código 0 y en menos de 5 segundos",
+      "command": "id=$(docker compose ps -q host-collector) && [ -n \"$id\" ] && start=$(date +%s) && docker compose stop -t 10 host-collector && end=$(date +%s) && code=$(docker inspect -f '{{.State.ExitCode}}' \"$id\") && docker compose start host-collector && [ \"$code\" = 0 ] && [ $((end - start)) -lt 5 ]",
+      "assert": "exit0",
+      "hint": "3-proyecto/README.md, paso 3"
+    },
+    {
+      "id": "comments",
+      "description": "`host_samples` y todas sus columnas están documentadas en la base de datos",
+      "command": "docker compose exec -T postgres psql -U centinela -d centinela -XAtc \"SELECT 'columnas=' || count(*) || ' sin_comentario=' || count(*) FILTER (WHERE col_description(attrelid, attnum) IS NULL) || ' tabla=' || (obj_description('host_samples'::regclass) IS NOT NULL) FROM pg_attribute WHERE attrelid = 'host_samples'::regclass AND attnum > 0 AND NOT attisdropped\"",
+      "assert": "stdout~^columnas=([89]|[1-9][0-9]) sin_comentario=0 tabla=true$",
+      "hint": "3-proyecto/README.md, paso 4"
+    },
+    {
+      "id": "append-only",
+      "description": "`centinela_app` puede añadir muestras, pero no cambiarlas ni borrarlas",
+      "command": "docker compose exec -T postgres psql -U centinela -d centinela -XAtc \"SELECT string_agg(p || '=' || has_table_privilege('centinela_app', 'host_samples', p), ' ' ORDER BY p) FROM unnest(ARRAY['DELETE','INSERT','TRUNCATE','UPDATE']) AS p\"",
+      "assert": "stdout~^DELETE=false INSERT=true TRUNCATE=false UPDATE=false$",
+      "hint": "3-proyecto/README.md, paso 4"
+    },
+    {
+      "id": "limits",
+      "description": "Todos los contenedores tienen límite de CPU, memoria, procesos y logs",
+      "command": "docker compose --profile '*' config --format json | jq -e '.services | length >= 7 and all(.[]; ((.mem_limit // \"0\" | tonumber) > 0) and ((.cpus // 0) > 0) and ((.pids_limit // 0) > 0) and (.logging.options[\"max-size\"] != null) and (.logging.options[\"max-file\"] != null))'",
+      "assert": "exit0",
+      "hint": "3-proyecto/README.md, paso 1"
+    },
+    {
+      "id": "collector-access",
+      "description": "`host-collector` no tiene root, volúmenes, puertos ni acceso a procesos del equipo",
+      "command": "docker compose config --format json | jq -e '.services[\"host-collector\"] | (.privileged | not) and (.pid | not) and (.network_mode | not) and (.cap_add | not) and ((.volumes // []) | length == 0) and ((.ports // []) | length == 0) and .read_only and (.cap_drop | index(\"ALL\") != null)' && [ \"$(docker compose exec -T host-collector id -u)\" -ge 1000 ]",
+      "assert": "exit0",
+      "hint": "3-proyecto/README.md, paso 4"
+    },
+    {
+      "id": "cmdline",
+      "description": "Ninguna contraseña aparece en la línea de comandos de un proceso, y el recolector no lee órdenes ajenas",
+      "command": "[ -f collect_host.py ] && ! grep -nE 'cmdline|environ' host.py collect_host.py && out=$(for c in $(docker compose ps -q); do docker top \"$c\" -eo pid,args; done) && [ -n \"$out\" ] && for f in secrets/*_password; do ! grep -qF -- \"$(cat \"$f\")\" <<< \"$out\" || exit 1; done",
+      "assert": "exit0",
+      "hint": "3-proyecto/README.md, paso 4"
+    },
+    {
+      "id": "faults",
+      "description": "Con los cinco fallos activos, el servicio responde siempre `200` en menos de 2 segundos",
+      "command": "cmp \"$ROOT/bootcamp/week-04-linux_y_redes_para_operar/3-proyecto/starter/faults/run.py\" faults/run.py && names=$(for l in A B C D E; do docker compose run -d --name \"check-fault-$l-$$\" fault \"$l\" > /dev/null 2>&1; echo \"check-fault-$l-$$\"; done); sleep 5; [ \"$(docker inspect -f '{{.State.Running}}' $names 2>/dev/null | grep -c true)\" = 5 ]; ok=$?; bad=0; for i in $(seq 20); do [ \"$(curl -s -m 2 -o /dev/null -w '%{http_code}' http://127.0.0.1:8000/ready)\" = 200 ] || bad=$((bad + 1)); done; docker rm -f $names > /dev/null 2>&1; echo \"activos=$ok fallos=$bad\"",
+      "assert": "stdout~^activos=0 fallos=0$",
+      "hint": "3-proyecto/README.md, paso 5"
+    },
+    {
+      "id": "diagnosis",
+      "description": "`informe-04.md` identifica el recurso de los cinco fallos",
+      "command": "uv run -q python -c \"import json, re, sys; sys.path.insert(0, 'faults'); import run; answers = run.answers(json.load(open('dominio.json'))['slug']); found = dict(re.findall(r'^\\| *([A-E]) *\\| *([a-z]+) *\\|', open('informe-04.md').read(), re.M)); print('aciertos=%d' % sum(found.get(k) == v for k, v in answers.items()))\"",
+      "assert": "stdout~^aciertos=5$",
+      "hint": "3-proyecto/README.md, paso 5"
+    },
+    {
+      "id": "evidence",
+      "description": "Cada diagnóstico cita una prueba tomada del contenedor",
+      "command": "[ \"$(grep -cE '^\\| *[A-E] *\\| *[a-z]+ *\\| *[^| ][^|]{14,}\\|' informe-04.md)\" = 5 ]",
+      "assert": "exit0",
+      "hint": "3-proyecto/README.md, paso 5"
+    },
+    {
+      "id": "report",
+      "description": "`informe-04.md` tiene tus respuestas en lugar de las instrucciones",
+      "command": "test \"$(wc -w < informe-04.md)\" -ge 200 && ! grep -q '<!--' informe-04.md",
+      "assert": "exit0",
+      "hint": "3-proyecto/README.md, paso 6"
+    }
+  ]
+}

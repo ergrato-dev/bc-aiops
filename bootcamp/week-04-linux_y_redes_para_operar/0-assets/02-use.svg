@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 345" role="img" aria-labelledby="t d" font-family="Arial, Helvetica, sans-serif">
+  <title id="t">Utilización y saturación</title>
+  <desc id="d">Tres casos: uso del 40 por ciento sin espera, uso del 100 por ciento sin espera y uso del 100 por ciento con tareas en cola. Solo el tercero está saturado.</desc>
+  <rect width="960" height="345" fill="#0f172a"/>
+  <rect x="115" y="110" width="110" height="160" rx="4" fill="#1e293b" stroke="#34d399" stroke-width="2"/>
+  <rect x="115" y="206" width="110" height="64" rx="4" fill="#34d399" stroke="#34d399" stroke-width="2"/>
+  <text x="170" y="60" text-anchor="middle" font-size="18" fill="#e2e8f0" font-weight="700">Uso 40 %</text>
+  <text x="170" y="310" text-anchor="middle" font-size="15" fill="#34d399">Sin espera</text>
+  <rect x="425" y="110" width="110" height="160" rx="4" fill="#1e293b" stroke="#34d399" stroke-width="2"/>
+  <rect x="425" y="110" width="110" height="160" rx="4" fill="#34d399" stroke="#34d399" stroke-width="2"/>
+  <text x="480" y="60" text-anchor="middle" font-size="18" fill="#e2e8f0" font-weight="700">Uso 100 %</text>
+  <text x="480" y="310" text-anchor="middle" font-size="15" fill="#34d399">Sin espera: bien aprovechado</text>
+  <rect x="735" y="110" width="110" height="160" rx="4" fill="#1e293b" stroke="#f87171" stroke-width="2"/>
+  <rect x="735" y="110" width="110" height="160" rx="4" fill="#f87171" stroke="#f87171" stroke-width="2"/>
+  <text x="790" y="60" text-anchor="middle" font-size="18" fill="#e2e8f0" font-weight="700">Uso 100 %</text>
+  <text x="790" y="310" text-anchor="middle" font-size="15" fill="#f87171">Con cola: saturado</text>
+  <rect x="855" y="238" width="60" height="32" rx="4" fill="#1e293b" stroke="#fbbf24" stroke-width="2"/>
+  <rect x="855" y="196" width="60" height="32" rx="4" fill="#1e293b" stroke="#fbbf24" stroke-width="2"/>
+  <rect x="855" y="154" width="60" height="32" rx="4" fill="#1e293b" stroke="#fbbf24" stroke-width="2"/>
+  <text x="885" y="140" text-anchor="middle" font-size="13" fill="#fbbf24">esperan</text>
+</svg>

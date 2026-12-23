@@ -9,6 +9,8 @@ La tabla crece con cada semana publicada. La memoria es la medida con `docker st
 | 01 | Ninguno | Solo Python | — |
 | 02 | Ninguno | PostgreSQL; `centinela` termina al acabar su tarea | 24 MiB |
 | 03 | Ninguno | PostgreSQL y `service`; `db-roles`, `migrate`, `centinela` y `test` terminan al acabar | 90 MiB |
+| 04 | Ninguno | Los de la semana 03 y `host-collector` | 155 MiB |
+| 04 | `lab` | `toolbox` y, en el proyecto, `fault`: hasta 256 MiB cada uno mientras dura la prueba | 2 MiB en reposo |
 
 ## Liberar memoria y disco
 

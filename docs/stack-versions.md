@@ -21,6 +21,8 @@
 | HTTPX | 0.28.1 | 2024-12-06 | 03 | [PyPI](https://pypi.org/project/httpx/) |
 | Ruff | 0.17.6 | 2026-11-19 | 03 | [PyPI](https://pypi.org/project/ruff/) |
 
+Las herramientas de `toolbox` (semana 04) son paquetes de Ubuntu 24.04: `apt` instala la versión vigente de esa edición.
+
 Revisado el 2026-12-23. Las piezas de cada semana se añaden al publicarla.
 
 <!-- navegacion -->

@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 345" role="img" aria-labelledby="t d" font-family="Arial, Helvetica, sans-serif">
+  <title id="t">Pasos de una petición y sus errores</title>
+  <desc id="d">DNS, TCP, TLS y HTTP en orden. Cada paso tiene su error: nombre no resuelto, conexión rechazada o agotada, problema de certificado y códigos 500 o 503.</desc>
+  <defs>
+    <marker id="a38bdf8" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#38bdf8"/></marker>
+    <marker id="af87171" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#f87171"/></marker>
+  </defs>
+  <rect width="960" height="345" fill="#0f172a"/>
+  <rect x="30" y="50" width="190" height="80" rx="8" fill="#1e293b" stroke="#38bdf8" stroke-width="2"/>
+  <text x="125" y="86" text-anchor="middle" font-size="17" font-weight="700" fill="#e2e8f0">1. DNS</text>
+  <text x="125" y="108" text-anchor="middle" font-size="14" fill="#94a3b8">nombre a IP</text>
+  <polyline points="220,90 265,90" fill="none" stroke="#38bdf8" stroke-width="2.5" marker-end="url(#a38bdf8)"/>
+  <polyline points="125,130 125,200" fill="none" stroke="#f87171" stroke-width="2.5" stroke-dasharray="5 4" marker-end="url(#af87171)"/>
+  <rect x="30" y="200" width="190" height="80" rx="4" fill="#1e293b" stroke="#f87171" stroke-width="2"/>
+  <text x="125" y="235" text-anchor="middle" font-size="14" fill="#e2e8f0">Could not resolve</text>
+  <text x="125" y="257" text-anchor="middle" font-size="14" fill="#e2e8f0">host</text>
+  <rect x="265" y="50" width="190" height="80" rx="8" fill="#1e293b" stroke="#38bdf8" stroke-width="2"/>
+  <text x="360" y="86" text-anchor="middle" font-size="17" font-weight="700" fill="#e2e8f0">2. TCP</text>
+  <text x="360" y="108" text-anchor="middle" font-size="14" fill="#94a3b8">IP y puerto</text>
+  <polyline points="455,90 500,90" fill="none" stroke="#38bdf8" stroke-width="2.5" marker-end="url(#a38bdf8)"/>
+  <polyline points="360,130 360,200" fill="none" stroke="#f87171" stroke-width="2.5" stroke-dasharray="5 4" marker-end="url(#af87171)"/>
+  <rect x="265" y="200" width="190" height="80" rx="4" fill="#1e293b" stroke="#f87171" stroke-width="2"/>
+  <text x="360" y="235" text-anchor="middle" font-size="14" fill="#e2e8f0">Connection refused</text>
+  <text x="360" y="257" text-anchor="middle" font-size="14" fill="#e2e8f0">Connection timed out</text>
+  <rect x="500" y="50" width="190" height="80" rx="8" fill="#1e293b" stroke="#38bdf8" stroke-width="2"/>
+  <text x="595" y="86" text-anchor="middle" font-size="17" font-weight="700" fill="#e2e8f0">3. TLS</text>
+  <text x="595" y="108" text-anchor="middle" font-size="14" fill="#94a3b8">cifrado</text>
+  <polyline points="690,90 735,90" fill="none" stroke="#38bdf8" stroke-width="2.5" marker-end="url(#a38bdf8)"/>
+  <polyline points="595,130 595,200" fill="none" stroke="#f87171" stroke-width="2.5" stroke-dasharray="5 4" marker-end="url(#af87171)"/>
+  <rect x="500" y="200" width="190" height="80" rx="4" fill="#1e293b" stroke="#f87171" stroke-width="2"/>
+  <text x="595" y="235" text-anchor="middle" font-size="14" fill="#e2e8f0">certificate</text>
+  <text x="595" y="257" text-anchor="middle" font-size="14" fill="#e2e8f0">problem</text>
+  <rect x="735" y="50" width="190" height="80" rx="8" fill="#1e293b" stroke="#38bdf8" stroke-width="2"/>
+  <text x="830" y="86" text-anchor="middle" font-size="17" font-weight="700" fill="#e2e8f0">4. HTTP</text>
+  <text x="830" y="108" text-anchor="middle" font-size="14" fill="#94a3b8">petición y respuesta</text>
+  <polyline points="830,130 830,200" fill="none" stroke="#f87171" stroke-width="2.5" stroke-dasharray="5 4" marker-end="url(#af87171)"/>
+  <rect x="735" y="200" width="190" height="80" rx="4" fill="#1e293b" stroke="#f87171" stroke-width="2"/>
+  <text x="830" y="235" text-anchor="middle" font-size="14" fill="#e2e8f0">500</text>
+  <text x="830" y="257" text-anchor="middle" font-size="14" fill="#e2e8f0">503</text>
+  <text x="470" y="320" text-anchor="middle" font-size="15" fill="#e2e8f0">El mensaje indica el último paso al que llegó la petición</text>
+</svg>

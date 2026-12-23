@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 380" role="img" aria-labelledby="t d" font-family="Arial, Helvetica, sans-serif">
+  <title id="t">Detener un contenedor</title>
+  <desc id="d">docker stop envía SIGTERM. Si el proceso la atiende, cierra en orden con código 0. Si la ignora, a los diez segundos Docker envía SIGKILL y el código es 137.</desc>
+  <defs>
+    <marker id="a34d399" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#34d399"/></marker>
+    <marker id="af87171" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#f87171"/></marker>
+  </defs>
+  <rect width="960" height="380" fill="#0f172a"/>
+  <rect x="30" y="150" width="170" height="80" rx="8" fill="#1e293b" stroke="#38bdf8" stroke-width="2"/>
+  <text x="115" y="186" text-anchor="middle" font-size="17" font-weight="700" fill="#e2e8f0">docker stop</text>
+  <text x="115" y="208" text-anchor="middle" font-size="14" fill="#94a3b8">envía SIGTERM</text>
+  <polyline points="200,190 250,190 250,90 300,90" fill="none" stroke="#34d399" stroke-width="2.5" marker-end="url(#a34d399)"/>
+  <polyline points="200,190 250,190 250,290 300,290" fill="none" stroke="#f87171" stroke-width="2.5" marker-end="url(#af87171)"/>
+  <rect x="300" y="50" width="230" height="80" rx="8" fill="#1e293b" stroke="#34d399" stroke-width="2"/>
+  <text x="415" y="86" text-anchor="middle" font-size="17" font-weight="700" fill="#e2e8f0">La atiende</text>
+  <text x="415" y="108" text-anchor="middle" font-size="14" fill="#94a3b8">termina la vuelta actual</text>
+  <polyline points="530,90 690,90" fill="none" stroke="#34d399" stroke-width="2.5" marker-end="url(#a34d399)"/>
+  <rect x="690" y="50" width="240" height="80" rx="8" fill="#1e293b" stroke="#34d399" stroke-width="2"/>
+  <text x="810" y="86" text-anchor="middle" font-size="17" font-weight="700" fill="#e2e8f0">Código 0</text>
+  <text x="810" y="108" text-anchor="middle" font-size="14" fill="#94a3b8">menos de 1 segundo</text>
+  <rect x="300" y="250" width="230" height="80" rx="8" fill="#1e293b" stroke="#fbbf24" stroke-width="2"/>
+  <text x="415" y="286" text-anchor="middle" font-size="17" font-weight="700" fill="#e2e8f0">La ignora</text>
+  <text x="415" y="308" text-anchor="middle" font-size="14" fill="#94a3b8">sigue trabajando</text>
+  <polyline points="530,290 690,290" fill="none" stroke="#f87171" stroke-width="2.5" marker-end="url(#af87171)"/>
+  <text x="610" y="250" text-anchor="middle" font-size="14" fill="#fbbf24">10 segundos</text>
+  <text x="610" y="272" text-anchor="middle" font-size="14" fill="#f87171">SIGKILL</text>
+  <rect x="690" y="250" width="240" height="80" rx="8" fill="#1e293b" stroke="#f87171" stroke-width="2"/>
+  <text x="810" y="286" text-anchor="middle" font-size="17" font-weight="700" fill="#e2e8f0">Código 137</text>
+  <text x="810" y="308" text-anchor="middle" font-size="14" fill="#94a3b8">trabajo a medias perdido</text>
+</svg>

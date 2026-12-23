@@ -38,4 +38,4 @@ Entregar resultados copiados de otro dominio, o que no puedes explicar, anula el
 
 | Anterior | Siguiente |
 |:---|---:|
-| [← Glosario de la semana 03](5-glosario/README.md) | — |
+| [← Glosario de la semana 03](5-glosario/README.md) | [Semana 04 — Linux y redes para operar →](../week-04-linux_y_redes_para_operar/README.md) |
