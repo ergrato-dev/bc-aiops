@@ -39,4 +39,4 @@ Entregar resultados copiados de otro dominio, o que no puedes explicar, anula el
 
 | Anterior | Siguiente |
 |:---|---:|
-| [← Glosario de la semana 01](5-glosario/README.md) | — |
+| [← Glosario de la semana 01](5-glosario/README.md) | [Semana 02 — Docker y Compose →](../week-02-docker_y_compose/README.md) |

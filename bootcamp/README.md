@@ -19,7 +19,7 @@ Al terminar, el aprendiz levanta, explica y diagnostica un servicio real con su 
 | Semana | Tema | Estado |
 |:--:|---|:--:|
 | [01](week-01-que_es_aiops/README.md) | [Qué es AIOps: problema, madurez, límites y laboratorio](week-01-que_es_aiops/README.md) | ✅ |
-| 02 | Docker y Compose sobre Ubuntu 24.04 | ⬜ |
+| [02](week-02-docker_y_compose/README.md) | [Docker y Compose sobre Ubuntu 24.04](week-02-docker_y_compose/README.md) | ✅ |
 | 03 | Servicio FastAPI con uv y PostgreSQL | ⬜ |
 | 04 | Linux y redes para operar: CPU, memoria, disco, HTTP y DNS | ⬜ |
 

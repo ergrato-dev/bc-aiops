@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 480" role="img" aria-labelledby="t d" font-family="Arial, Helvetica, sans-serif">
+  <title id="t">Capas de la imagen y caché</title>
+  <desc id="d">Al cambiar un archivo Python, Docker reutiliza todas las capas anteriores y rehace solo la de la copia del código.</desc>
+  <rect width="900" height="480" fill="#0f172a"/>
+  <text x="40" y="34" text-anchor="start" font-size="18" fill="#e2e8f0" font-weight="700">Cambias un archivo .py y vuelves a construir</text>
+  <rect x="40" y="55" width="480" height="50" rx="8" fill="#1e293b" stroke="#34d399" stroke-width="2"/>
+  <text x="280" y="86" text-anchor="middle" font-size="17" font-weight="700" fill="#e2e8f0">FROM ubuntu:noble-20261120.1</text>
+  <text x="545" y="86" text-anchor="start" font-size="15" fill="#34d399">reutilizada</text>
+  <rect x="40" y="115" width="480" height="50" rx="8" fill="#1e293b" stroke="#34d399" stroke-width="2"/>
+  <text x="280" y="146" text-anchor="middle" font-size="17" font-weight="700" fill="#e2e8f0">COPY uv</text>
+  <text x="545" y="146" text-anchor="start" font-size="15" fill="#34d399">reutilizada</text>
+  <rect x="40" y="175" width="480" height="50" rx="8" fill="#1e293b" stroke="#34d399" stroke-width="2"/>
+  <text x="280" y="206" text-anchor="middle" font-size="17" font-weight="700" fill="#e2e8f0">COPY pyproject.toml uv.lock</text>
+  <text x="545" y="206" text-anchor="start" font-size="15" fill="#34d399">reutilizada</text>
+  <rect x="40" y="235" width="480" height="50" rx="8" fill="#1e293b" stroke="#34d399" stroke-width="2"/>
+  <text x="280" y="266" text-anchor="middle" font-size="17" font-weight="700" fill="#e2e8f0">RUN uv sync --locked</text>
+  <text x="545" y="266" text-anchor="start" font-size="15" fill="#34d399">reutilizada: no descarga nada</text>
+  <rect x="40" y="295" width="480" height="50" rx="8" fill="#1e293b" stroke="#34d399" stroke-width="2"/>
+  <text x="280" y="326" text-anchor="middle" font-size="17" font-weight="700" fill="#e2e8f0">RUN useradd app</text>
+  <text x="545" y="326" text-anchor="start" font-size="15" fill="#34d399">reutilizada</text>
+  <rect x="40" y="355" width="480" height="50" rx="8" fill="#1e293b" stroke="#f87171" stroke-width="2"/>
+  <text x="280" y="386" text-anchor="middle" font-size="17" font-weight="700" fill="#e2e8f0">COPY *.py</text>
+  <text x="545" y="386" text-anchor="start" font-size="15" fill="#f87171">cambió: se rehace</text>
+  <text x="40" y="445" text-anchor="start" font-size="15" fill="#94a3b8">Una capa que cambia obliga a rehacer todas las que tiene debajo en el dibujo.</text>
+</svg>

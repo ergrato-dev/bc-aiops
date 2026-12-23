@@ -1,0 +1,90 @@
+{
+  "week": 2,
+  "title": "Docker y Compose",
+  "checks": [
+    {
+      "id": "base",
+      "description": "`Dockerfile` parte de Ubuntu 24.04 con fecha fija y la imagen se construye",
+      "command": "grep -qE '^FROM ubuntu:noble-[0-9]{8}' Dockerfile && docker compose build -q centinela && docker compose run --rm -T --no-deps centinela cat /etc/os-release",
+      "assert": "stdout~VERSION_ID=\"24.04\"",
+      "hint": "3-proyecto/README.md, paso 3"
+    },
+    {
+      "id": "nonroot",
+      "description": "`centinela` se ejecuta sin root",
+      "command": "docker compose run --rm -T --no-deps centinela id -u 2>/dev/null | tail -1",
+      "assert": "stdout~^[1-9][0-9]*$",
+      "hint": "3-proyecto/README.md, paso 3"
+    },
+    {
+      "id": "secret",
+      "description": "La contraseña vive solo en `.env`: ni en Git, ni en la imagen, ni en los archivos del proyecto",
+      "command": "secret=$(sed -n 's/^POSTGRES_PASSWORD=//p' .env) && [ ${#secret} -ge 24 ] && [ \"$(stat -c %a .env)\" = 600 ] && git check-ignore -q .env && [ -z \"$(git log --all --format=%h -- .env)\" ] && ! grep -rqF --exclude=.env --exclude-dir={.git,.venv} -- \"$secret\" . && docker compose build -q centinela && image=$(docker compose config --images | grep centinela) && ! docker history --no-trunc \"$image\" | grep -qF -- \"$secret\"",
+      "assert": "exit0",
+      "hint": "3-proyecto/README.md, paso 2"
+    },
+    {
+      "id": "hardened",
+      "description": "`centinela` arranca con sistema de archivos de solo lectura, sin capacidades y sin poder ganar privilegios",
+      "command": "docker compose config --format json | jq -e '.services.centinela | .read_only and (.cap_drop | index(\"ALL\") != null) and (.security_opt | any(startswith(\"no-new-privileges\")))' && ! docker compose run --rm -T --no-deps centinela sh -c 'touch /app/x || touch /tmp/x'",
+      "assert": "exit0",
+      "hint": "3-proyecto/README.md, paso 5"
+    },
+    {
+      "id": "network",
+      "description": "Ningún puerto queda publicado y la red de los contenedores no sale a internet",
+      "command": "docker compose config --format json | jq -e 'all(.services[]; (.ports // []) == [] and (.networks | length > 0)) and (.networks | length > 0 and all(.[]; .internal == true))'",
+      "assert": "exit0",
+      "hint": "3-proyecto/README.md, paso 5"
+    },
+    {
+      "id": "truth",
+      "description": "El contenedor recibe `alerts.csv` en solo lectura y no puede ver `truth.csv`",
+      "command": "docker compose run --rm -T --no-deps centinela sh -c 'test -r data/alerts.csv && test ! -e data/truth.csv && ! test -w data/alerts.csv'",
+      "assert": "exit0",
+      "hint": "3-proyecto/README.md, paso 5"
+    },
+    {
+      "id": "limits",
+      "description": "Todos los servicios tienen límite de memoria",
+      "command": "docker compose config --format json | jq -e 'all(.services[]; (.mem_limit // \"0\" | tonumber) > 0)'",
+      "assert": "exit0",
+      "hint": "3-proyecto/README.md, paso 5"
+    },
+    {
+      "id": "healthy",
+      "description": "PostgreSQL tiene healthcheck y `centinela` espera a que esté sano",
+      "command": "docker compose config --format json | jq -e '.services.centinela.depends_on.postgres.condition == \"service_healthy\"' && docker compose up -d --wait postgres",
+      "assert": "exit0",
+      "hint": "3-proyecto/README.md, paso 5"
+    },
+    {
+      "id": "five",
+      "description": "Dos ejecuciones seguidas dejan los mismos 5 incidentes en la base de datos",
+      "command": "docker compose run --rm -T centinela && docker compose run --rm -T centinela && echo \"total=$(docker compose exec -T postgres psql -U centinela -d centinela -XAtc 'SELECT count(*) FROM incidents')\"",
+      "assert": "stdout~^total=5$",
+      "hint": "3-proyecto/README.md, paso 4"
+    },
+    {
+      "id": "persist",
+      "description": "Los incidentes siguen ahí después de borrar y recrear los contenedores",
+      "command": "docker compose down && docker compose up -d --wait postgres && echo \"total=$(docker compose exec -T postgres psql -U centinela -d centinela -XAtc 'SELECT count(*) FROM incidents')\"",
+      "assert": "stdout~^total=5$",
+      "hint": "3-proyecto/README.md, paso 5"
+    },
+    {
+      "id": "comments",
+      "description": "La tabla `incidents` y todas sus columnas tienen descripción",
+      "command": "docker compose up -d --wait postgres && echo \"faltan=$(docker compose exec -T postgres psql -U centinela -d centinela -XAtc \"SELECT count(*) FILTER (WHERE col_description(a.attrelid, a.attnum) IS NULL) + count(*) FILTER (WHERE a.attnum = 1 AND obj_description(a.attrelid, 'pg_class') IS NULL) FROM pg_attribute a WHERE a.attrelid = 'incidents'::regclass AND a.attnum > 0 AND NOT a.attisdropped\")\"",
+      "assert": "stdout~^faltan=0$",
+      "hint": "3-proyecto/README.md, paso 4"
+    },
+    {
+      "id": "report",
+      "description": "`informe-02.md` tiene tus respuestas en lugar de las instrucciones",
+      "command": "test \"$(wc -w < informe-02.md)\" -ge 120 && ! grep -q '<!--' informe-02.md",
+      "assert": "exit0",
+      "hint": "3-proyecto/README.md, paso 7"
+    }
+  ]
+}

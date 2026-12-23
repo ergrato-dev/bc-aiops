@@ -25,6 +25,7 @@ Fuente única de las convenciones del repositorio. Léela antes de crear o edita
 9. **Este repositorio no lleva soluciones** ni catálogo de dominios. Las prácticas son guiadas; la solución del proyecto semanal vive en el repositorio privado del instructor.
 10. **Ningún entregable obligatorio depende de una API de pago** ni envía telemetría fuera del equipo.
 11. **Un modelo siempre se compara con una línea base simple.**
+12. **La seguridad va en todas las semanas, no solo en la 30.** Cada una tiene contenido de seguridad propio de su tema, una demostración o prueba que lo compruebe y al menos una comprobación automática. Mínimo privilegio, secretos fuera de Git y de la imagen, entradas no fiables validadas.
 
 ## ¿Qué? ¿Para qué? ¿Impacto?
 

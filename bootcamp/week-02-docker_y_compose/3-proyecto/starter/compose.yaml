@@ -1,0 +1,16 @@
+services:
+  postgres:
+    image: postgres:18.6-trixie
+    environment:
+      POSTGRES_USER: centinela
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?define POSTGRES_PASSWORD en .env}
+      POSTGRES_DB: centinela
+    # TODO 3: volumen, healthcheck, red interna, no-new-privileges y límite de memoria.
+
+  centinela:
+    build: .
+    environment:
+      DATABASE_URL: postgresql://centinela:${POSTGRES_PASSWORD}@postgres:5432/centinela
+    volumes:
+      - ./data:/app/data
+    # TODO 4: monta solo alerts.csv, espera a PostgreSQL y quita todos los privilegios que sobran.
