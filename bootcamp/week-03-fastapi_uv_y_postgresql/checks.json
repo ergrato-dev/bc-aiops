@@ -1,0 +1,97 @@
+{
+  "week": 3,
+  "title": "Servicio FastAPI con uv y PostgreSQL",
+  "checks": [
+    {
+      "id": "up",
+      "description": "Todo el sistema arranca con una sola orden y `service` queda sano",
+      "command": "docker compose up -d --build --wait",
+      "assert": "exit0",
+      "hint": "3-proyecto/README.md, paso 8"
+    },
+    {
+      "id": "contract",
+      "description": "El contrato pasa completo y sus pruebas no están modificadas",
+      "command": "starter=\"$ROOT/bootcamp/week-03-fastapi_uv_y_postgresql/3-proyecto/starter/service/tests\" && cmp \"$starter/conftest.py\" service/tests/conftest.py && cmp \"$starter/test_contract.py\" service/tests/test_contract.py && docker compose run --build --rm -T test",
+      "assert": "exit0",
+      "hint": "3-proyecto/README.md, paso 7"
+    },
+    {
+      "id": "own-tests",
+      "description": "Hay al menos 3 pruebas tuyas, además del contrato",
+      "command": "[ \"$(find service/tests -name 'test_*.py' ! -name test_contract.py -exec cat {} + | grep -c '^def test_')\" -ge 3 ]",
+      "assert": "exit0",
+      "hint": "3-proyecto/README.md, paso 7"
+    },
+    {
+      "id": "http",
+      "description": "Por el puerto real, crear responde `201` y el recurso creado se puede consultar",
+      "command": "url=\"http://127.0.0.1:8000\" && path=$(jq -c .example dominio.json | curl -sf -D - -o /dev/null -H 'Content-Type: application/json' -d @- \"$url/$(jq -r .resource dominio.json)\" | tr -d '\\r' | sed -n 's/^location: //p') && [ -n \"$path\" ] && curl -s -o /dev/null -w 'codigo=%{http_code}' \"$url$path\"",
+      "assert": "stdout~^codigo=200$",
+      "hint": "3-proyecto/README.md, paso 6"
+    },
+    {
+      "id": "degraded",
+      "description": "Con PostgreSQL detenido, `/health` responde `200` y `/ready` responde `503`; al volver, el servicio se recupera sin reiniciarse",
+      "command": "before=$(docker inspect -f '{{.State.StartedAt}}' \"$(docker compose ps -q service)\") && docker compose stop -t 10 postgres; h=$(curl -s -o /dev/null -w '%{http_code}' http://127.0.0.1:8000/health); r=$(curl -s -o /dev/null -w '%{http_code}' http://127.0.0.1:8000/ready); docker compose start postgres; for i in $(seq 30); do curl -sf http://127.0.0.1:8000/ready && break; sleep 1; done; [ \"$before\" = \"$(docker inspect -f '{{.State.StartedAt}}' \"$(docker compose ps -q service)\")\" ] && echo && echo \"health=$h ready=$r despues=$(curl -s -o /dev/null -w '%{http_code}' http://127.0.0.1:8000/ready)\"",
+      "assert": "stdout~^health=200 ready=503 despues=200$",
+      "hint": "3-proyecto/README.md, paso 6"
+    },
+    {
+      "id": "secrets",
+      "description": "Las 4 contraseñas están solo en `secrets/`, son distintas y no llegan a Git, al entorno ni a la imagen",
+      "command": "[ \"$(stat -c %a secrets)\" = 700 ] && [ \"$(cat secrets/*_password | sort -u | awk 'length >= 24' | wc -l)\" -ge 4 ] && git check-ignore -q secrets/postgres_password && [ -z \"$(git log --all --format=%h -- secrets)\" ] && for f in secrets/*_password; do s=$(cat \"$f\"); ! grep -rqF --exclude-dir={secrets,.git,.venv} -- \"$s\" . || exit 1; ! docker compose ps -aq | xargs docker inspect | grep -qF -- \"$s\" || exit 1; done && docker compose exec -T service sh -c '! ls /srv/secrets /srv/.env'",
+      "assert": "exit0",
+      "hint": "3-proyecto/README.md, paso 2"
+    },
+    {
+      "id": "roles",
+      "description": "Ni `centinela` ni el servicio son administradores, y el servicio no puede entrar en la base de datos de `centinela`",
+      "command": "docker compose exec -T postgres psql -U centinela -d centinela -XAtc \"SELECT 'inseguros=' || count(*) FILTER (WHERE rolsuper OR rolcreaterole OR rolcreatedb) || ' roles=' || count(*) || ' entra=' || has_database_privilege('service_app', 'centinela', 'CONNECT') FROM pg_roles WHERE rolname IN ('centinela_app', 'service_owner', 'service_app')\"",
+      "assert": "stdout~^inseguros=0 roles=3 entra=false$",
+      "hint": "3-proyecto/README.md, paso 3"
+    },
+    {
+      "id": "no-sql-strings",
+      "description": "Ninguna consulta se construye pegando texto",
+      "command": "cd service && [ -f app/repository.py ] && uv run -q ruff check --select S608 --ignore-noqa app",
+      "assert": "exit0",
+      "hint": "3-proyecto/README.md, paso 5"
+    },
+    {
+      "id": "migrations",
+      "description": "Hay al menos 2 migraciones y repetirlas no cambia nada",
+      "command": "[ \"$(ls service/migrations/*.sql | wc -l)\" -ge 2 ] && docker compose run --rm -T migrate && docker compose run --rm -T migrate",
+      "assert": "stdout~ninguna pendiente",
+      "hint": "3-proyecto/README.md, paso 4"
+    },
+    {
+      "id": "network",
+      "description": "Solo se publica el servicio, solo en `127.0.0.1`, y su contenedor no sale a internet",
+      "command": "docker compose config --format json | jq -e '[.services[].ports // [] | .[]] | length == 1 and .[0].host_ip == \"127.0.0.1\"' && docker compose exec -T service python -c 'import socket; socket.create_connection((\"postgres\", 5432), 4)' && ! docker compose exec -T service python -c 'import socket; socket.create_connection((\"1.1.1.1\", 443), 4)'",
+      "assert": "exit0",
+      "hint": "3-proyecto/README.md, paso 3"
+    },
+    {
+      "id": "hardened",
+      "description": "Todos los contenedores propios son de solo lectura, sin capacidades, sin root y con límite de memoria",
+      "command": "docker compose --profile '*' config --format json | jq -e '.services | del(.postgres) | length >= 5 and all(.[]; .read_only and (.cap_drop | index(\"ALL\") != null) and (.security_opt | any(startswith(\"no-new-privileges\"))) and ((.mem_limit // \"0\" | tonumber) > 0))' && [ \"$(docker compose exec -T service id -u)\" -ge 1000 ]",
+      "assert": "exit0",
+      "hint": "3-proyecto/README.md, paso 3"
+    },
+    {
+      "id": "centinela",
+      "description": "`centinela` sigue guardando 5 incidentes, ahora sin ser administrador",
+      "command": "! grep -q 'DATABASE_URL\\|schema.sql' store.py && docker compose run --build --rm -T centinela && docker compose run --rm -T centinela && docker compose exec -T postgres psql -U centinela -d centinela -XAtc \"SELECT 'total=' || count(*) FROM incidents\"",
+      "assert": "stdout~^total=5$",
+      "hint": "3-proyecto/README.md, paso 3"
+    },
+    {
+      "id": "report",
+      "description": "`informe-03.md` tiene tus respuestas en lugar de las instrucciones",
+      "command": "test \"$(wc -w < informe-03.md)\" -ge 150 && ! grep -q '<!--' informe-03.md",
+      "assert": "exit0",
+      "hint": "3-proyecto/README.md, paso 9"
+    }
+  ]
+}

@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 400" role="img" aria-labelledby="t d" font-family="Arial, Helvetica, sans-serif">
+  <title id="t">Dos peticiones y un solo ejemplar</title>
+  <desc id="d">A la izquierda, leer y después escribir presta el mismo ejemplar dos veces. A la derecha, una sola orden hace esperar a la segunda petición.</desc>
+  <defs>
+    <marker id="a94a3b8" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#94a3b8"/></marker>
+  </defs>
+  <rect width="960" height="400" fill="#0f172a"/>
+  <text x="240" y="40" text-anchor="middle" font-size="18" fill="#f87171" font-weight="700">Leer y después escribir</text>
+  <text x="720" y="40" text-anchor="middle" font-size="18" fill="#34d399" font-weight="700">Una sola orden</text>
+  <rect x="30" y="70" width="200" height="60" rx="8" fill="#1e293b" stroke="#38bdf8" stroke-width="2"/>
+  <text x="130" y="96" text-anchor="middle" font-size="17" font-weight="700" fill="#e2e8f0">Petición A</text>
+  <text x="130" y="118" text-anchor="middle" font-size="14" fill="#94a3b8">lee: queda 1</text>
+  <rect x="250" y="150" width="200" height="60" rx="8" fill="#1e293b" stroke="#38bdf8" stroke-width="2"/>
+  <text x="350" y="176" text-anchor="middle" font-size="17" font-weight="700" fill="#e2e8f0">Petición B</text>
+  <text x="350" y="198" text-anchor="middle" font-size="14" fill="#94a3b8">lee: queda 1</text>
+  <rect x="30" y="230" width="200" height="60" rx="8" fill="#1e293b" stroke="#38bdf8" stroke-width="2"/>
+  <text x="130" y="256" text-anchor="middle" font-size="17" font-weight="700" fill="#e2e8f0">Petición A</text>
+  <text x="130" y="278" text-anchor="middle" font-size="14" fill="#94a3b8">escribe 0 y presta</text>
+  <rect x="250" y="310" width="200" height="60" rx="8" fill="#1e293b" stroke="#f87171" stroke-width="2"/>
+  <text x="350" y="336" text-anchor="middle" font-size="17" font-weight="700" fill="#e2e8f0">Petición B</text>
+  <text x="350" y="358" text-anchor="middle" font-size="14" fill="#94a3b8">escribe 0 y presta</text>
+  <polyline points="130,130 130,230" fill="none" stroke="#94a3b8" stroke-width="2.5" marker-end="url(#a94a3b8)"/>
+  <polyline points="350,210 350,310" fill="none" stroke="#94a3b8" stroke-width="2.5" marker-end="url(#a94a3b8)"/>
+  <rect x="510" y="70" width="200" height="60" rx="8" fill="#1e293b" stroke="#38bdf8" stroke-width="2"/>
+  <text x="610" y="96" text-anchor="middle" font-size="17" font-weight="700" fill="#e2e8f0">Petición A</text>
+  <text x="610" y="118" text-anchor="middle" font-size="14" fill="#94a3b8">resta 1 si queda</text>
+  <rect x="730" y="150" width="200" height="60" rx="8" fill="#1e293b" stroke="#fbbf24" stroke-width="2"/>
+  <text x="830" y="176" text-anchor="middle" font-size="17" font-weight="700" fill="#e2e8f0">Petición B</text>
+  <text x="830" y="198" text-anchor="middle" font-size="14" fill="#94a3b8">espera a la fila</text>
+  <rect x="510" y="230" width="200" height="60" rx="8" fill="#1e293b" stroke="#34d399" stroke-width="2"/>
+  <text x="610" y="256" text-anchor="middle" font-size="17" font-weight="700" fill="#e2e8f0">Petición A</text>
+  <text x="610" y="278" text-anchor="middle" font-size="14" fill="#94a3b8">confirma: 201</text>
+  <rect x="730" y="310" width="200" height="60" rx="8" fill="#1e293b" stroke="#34d399" stroke-width="2"/>
+  <text x="830" y="336" text-anchor="middle" font-size="17" font-weight="700" fill="#e2e8f0">Petición B</text>
+  <text x="830" y="358" text-anchor="middle" font-size="14" fill="#94a3b8">no queda: 409</text>
+  <polyline points="610,130 610,230" fill="none" stroke="#94a3b8" stroke-width="2.5" marker-end="url(#a94a3b8)"/>
+  <polyline points="830,210 830,310" fill="none" stroke="#94a3b8" stroke-width="2.5" marker-end="url(#a94a3b8)"/>
+</svg>

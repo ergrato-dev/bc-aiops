@@ -20,7 +20,7 @@ Al terminar, el aprendiz levanta, explica y diagnostica un servicio real con su 
 |:--:|---|:--:|
 | [01](week-01-que_es_aiops/README.md) | [Qué es AIOps: problema, madurez, límites y laboratorio](week-01-que_es_aiops/README.md) | ✅ |
 | [02](week-02-docker_y_compose/README.md) | [Docker y Compose sobre Ubuntu 24.04](week-02-docker_y_compose/README.md) | ✅ |
-| 03 | Servicio FastAPI con uv y PostgreSQL | ⬜ |
+| [03](week-03-fastapi_uv_y_postgresql/README.md) | [Servicio FastAPI con uv y PostgreSQL](week-03-fastapi_uv_y_postgresql/README.md) | ✅ |
 | 04 | Linux y redes para operar: CPU, memoria, disco, HTTP y DNS | ⬜ |
 
 ### Fase 2 — Telemetría y datos (S05-10, 84 h)

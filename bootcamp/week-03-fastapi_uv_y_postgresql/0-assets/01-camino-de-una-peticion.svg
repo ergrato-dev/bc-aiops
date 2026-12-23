@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 330" role="img" aria-labelledby="t d" font-family="Arial, Helvetica, sans-serif">
+  <title id="t">Camino de una petición</title>
+  <desc id="d">La petición pasa por la validación, la función y la base de datos; cada etapa puede responder con su propio código de error.</desc>
+  <defs>
+    <marker id="a38bdf8" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#38bdf8"/></marker>
+    <marker id="afbbf24" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#fbbf24"/></marker>
+    <marker id="af87171" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#f87171"/></marker>
+  </defs>
+  <rect width="960" height="330" fill="#0f172a"/>
+  <rect x="20" y="60" width="170" height="80" rx="8" fill="#1e293b" stroke="#38bdf8" stroke-width="2"/>
+  <text x="105" y="96" text-anchor="middle" font-size="17" font-weight="700" fill="#e2e8f0">Cliente</text>
+  <text x="105" y="118" text-anchor="middle" font-size="14" fill="#94a3b8">POST /loans</text>
+  <rect x="260" y="60" width="190" height="80" rx="8" fill="#1e293b" stroke="#38bdf8" stroke-width="2"/>
+  <text x="355" y="96" text-anchor="middle" font-size="17" font-weight="700" fill="#e2e8f0">Validación</text>
+  <text x="355" y="118" text-anchor="middle" font-size="14" fill="#94a3b8">LoanIn, LoanId</text>
+  <rect x="520" y="60" width="190" height="80" rx="8" fill="#1e293b" stroke="#38bdf8" stroke-width="2"/>
+  <text x="615" y="96" text-anchor="middle" font-size="17" font-weight="700" fill="#e2e8f0">Función</text>
+  <text x="615" y="118" text-anchor="middle" font-size="14" fill="#94a3b8">reglas del negocio</text>
+  <rect x="780" y="60" width="160" height="80" rx="8" fill="#1e293b" stroke="#38bdf8" stroke-width="2"/>
+  <text x="860" y="96" text-anchor="middle" font-size="17" font-weight="700" fill="#e2e8f0">PostgreSQL</text>
+  <text x="860" y="118" text-anchor="middle" font-size="14" fill="#94a3b8">transacción</text>
+  <polyline points="190,100 260,100" fill="none" stroke="#38bdf8" stroke-width="2.5" marker-end="url(#a38bdf8)"/>
+  <polyline points="450,100 520,100" fill="none" stroke="#38bdf8" stroke-width="2.5" marker-end="url(#a38bdf8)"/>
+  <polyline points="710,100 780,100" fill="none" stroke="#38bdf8" stroke-width="2.5" marker-end="url(#a38bdf8)"/>
+  <polyline points="355,140 355,220" fill="none" stroke="#fbbf24" stroke-width="2.5" marker-end="url(#afbbf24)"/>
+  <polyline points="615,140 615,220" fill="none" stroke="#fbbf24" stroke-width="2.5" marker-end="url(#afbbf24)"/>
+  <polyline points="860,140 860,220" fill="none" stroke="#f87171" stroke-width="2.5" marker-end="url(#af87171)"/>
+  <rect x="260" y="220" width="190" height="70" rx="8" fill="#1e293b" stroke="#fbbf24" stroke-width="2"/>
+  <text x="355" y="251" text-anchor="middle" font-size="17" font-weight="700" fill="#e2e8f0">422</text>
+  <text x="355" y="273" text-anchor="middle" font-size="14" fill="#94a3b8">la petición está mal</text>
+  <rect x="520" y="220" width="190" height="70" rx="8" fill="#1e293b" stroke="#fbbf24" stroke-width="2"/>
+  <text x="615" y="251" text-anchor="middle" font-size="17" font-weight="700" fill="#e2e8f0">404 o 409</text>
+  <text x="615" y="273" text-anchor="middle" font-size="14" fill="#94a3b8">no existe o no se puede</text>
+  <rect x="780" y="220" width="160" height="70" rx="8" fill="#1e293b" stroke="#f87171" stroke-width="2"/>
+  <text x="860" y="251" text-anchor="middle" font-size="17" font-weight="700" fill="#e2e8f0">503</text>
+  <text x="860" y="273" text-anchor="middle" font-size="14" fill="#94a3b8">no disponible</text>
+</svg>

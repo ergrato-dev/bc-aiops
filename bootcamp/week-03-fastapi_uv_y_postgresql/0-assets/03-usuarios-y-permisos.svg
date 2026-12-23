@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 360" role="img" aria-labelledby="t d" font-family="Arial, Helvetica, sans-serif">
+  <title id="t">Usuarios de base de datos y sus permisos</title>
+  <desc id="d">El administrador crea usuarios y termina; el propietario cambia tablas y termina; el servicio, que está siempre encendido, solo lee, inserta y actualiza columnas concretas.</desc>
+  <defs>
+    <marker id="a38bdf8" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#38bdf8"/></marker>
+  </defs>
+  <rect width="960" height="360" fill="#0f172a"/>
+  <rect x="20" y="40" width="250" height="80" rx="8" fill="#1e293b" stroke="#fbbf24" stroke-width="2"/>
+  <text x="145" y="76" text-anchor="middle" font-size="17" font-weight="700" fill="#e2e8f0">db-roles</text>
+  <text x="145" y="98" text-anchor="middle" font-size="14" fill="#94a3b8">usuario centinela, administrador</text>
+  <rect x="20" y="140" width="250" height="80" rx="8" fill="#1e293b" stroke="#fbbf24" stroke-width="2"/>
+  <text x="145" y="176" text-anchor="middle" font-size="17" font-weight="700" fill="#e2e8f0">migrate</text>
+  <text x="145" y="198" text-anchor="middle" font-size="14" fill="#94a3b8">usuario service_owner</text>
+  <rect x="20" y="240" width="250" height="80" rx="8" fill="#1e293b" stroke="#34d399" stroke-width="2"/>
+  <text x="145" y="276" text-anchor="middle" font-size="17" font-weight="700" fill="#e2e8f0">service</text>
+  <text x="145" y="298" text-anchor="middle" font-size="14" fill="#94a3b8">usuario service_app</text>
+  <polyline points="270,80 400,80" fill="none" stroke="#38bdf8" stroke-width="2.5" marker-end="url(#a38bdf8)"/>
+  <polyline points="270,180 400,180" fill="none" stroke="#38bdf8" stroke-width="2.5" marker-end="url(#a38bdf8)"/>
+  <polyline points="270,280 400,280" fill="none" stroke="#38bdf8" stroke-width="2.5" marker-end="url(#a38bdf8)"/>
+  <rect x="400" y="40" width="330" height="80" rx="8" fill="#1e293b" stroke="#38bdf8" stroke-width="2"/>
+  <text x="565" y="76" text-anchor="middle" font-size="17" font-weight="700" fill="#e2e8f0">Crear usuarios y permisos</text>
+  <text x="565" y="98" text-anchor="middle" font-size="14" fill="#94a3b8">se ejecuta y termina</text>
+  <rect x="400" y="140" width="330" height="80" rx="8" fill="#1e293b" stroke="#38bdf8" stroke-width="2"/>
+  <text x="565" y="176" text-anchor="middle" font-size="17" font-weight="700" fill="#e2e8f0">Crear y cambiar tablas</text>
+  <text x="565" y="198" text-anchor="middle" font-size="14" fill="#94a3b8">se ejecuta y termina</text>
+  <rect x="400" y="240" width="330" height="80" rx="8" fill="#1e293b" stroke="#38bdf8" stroke-width="2"/>
+  <text x="565" y="276" text-anchor="middle" font-size="17" font-weight="700" fill="#e2e8f0">Leer, insertar y actualizar</text>
+  <text x="565" y="298" text-anchor="middle" font-size="14" fill="#94a3b8">sin borrar ni cambiar tablas</text>
+  <text x="845" y="85" text-anchor="middle" font-size="15" fill="#94a3b8">segundos</text>
+  <text x="845" y="185" text-anchor="middle" font-size="15" fill="#94a3b8">segundos</text>
+  <text x="845" y="285" text-anchor="middle" font-size="15" fill="#e2e8f0" font-weight="700">siempre encendido</text>
+</svg>

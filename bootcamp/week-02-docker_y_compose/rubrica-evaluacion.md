@@ -38,4 +38,4 @@ Entregar resultados copiados de otro dominio, o que no puedes explicar, anula el
 
 | Anterior | Siguiente |
 |:---|---:|
-| [← Glosario de la semana 02](5-glosario/README.md) | — |
+| [← Glosario de la semana 02](5-glosario/README.md) | [Semana 03 — Servicio FastAPI con uv y PostgreSQL →](../week-03-fastapi_uv_y_postgresql/README.md) |
