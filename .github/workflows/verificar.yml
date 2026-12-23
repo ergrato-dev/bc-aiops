@@ -1,0 +1,21 @@
+name: Verificar contenido
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  contenido:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Estructura, enlaces, idioma, versiones y diagramas
+        run: python3 scripts/verificar_contenido.py
+      - name: Navegación al día
+        run: python3 scripts/navegacion.py --check
+      - name: shellcheck
+        run: git ls-files -z '*.sh' | xargs -0 -r shellcheck -S warning

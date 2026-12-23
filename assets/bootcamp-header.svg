@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 200" role="img" aria-labelledby="t d" font-family="Arial, Helvetica, sans-serif">
+  <title id="t">Bootcamp AIOps de cero a avanzado</title>
+  <desc id="d">Una señal con un pico anómalo rodeado por un círculo, junto al nombre del bootcamp.</desc>
+  <rect width="900" height="200" fill="#0f172a"/>
+  <rect width="8" height="200" fill="#38bdf8"/>
+  <text x="48" y="92" font-size="52" font-weight="700" fill="#e2e8f0">Bootcamp AIOps</text>
+  <text x="50" y="130" font-size="22" fill="#38bdf8">De cero a avanzado</text>
+  <text x="50" y="162" font-size="16" fill="#94a3b8">43 semanas · 602 horas · sin GPU</text>
+  <line x1="540" y1="150" x2="860" y2="150" stroke="#334155" stroke-width="2"/>
+  <polyline points="540,128 565,118 590,130 615,120 640,131 665,119 690,127 712,48 734,125 760,118 785,130 810,120 835,129 860,121" fill="none" stroke="#38bdf8" stroke-width="4" stroke-linejoin="round"/>
+  <circle cx="712" cy="52" r="20" fill="none" stroke="#fbbf24" stroke-width="4"/>
+</svg>

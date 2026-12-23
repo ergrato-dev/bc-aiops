@@ -1,0 +1,26 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+.ruff_cache/
+.pytest_cache/
+
+# Node.js
+node_modules/
+dist/
+
+# Secretos
+.env
+.env.*
+!.env.example
+*.key
+*.pem
+
+# Editores y sistema
+.idea/
+.DS_Store
+*.swp
+
+# Las soluciones no se publican aquí
+solution/
+solucion/
