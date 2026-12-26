@@ -5,6 +5,12 @@
 **Tiempo:** 4 h.
 **Carpeta:** la de tu dominio. Los ejemplos usan `~/aiops-gimnasio`; cambia `gimnasio` por el tuyo.
 
+<!-- uso-ia:inicio -->
+> [!IMPORTANT]
+> **Declara el uso de IA.** Tu entrega incluye un archivo `USO-IA.md`, también si no usaste IA. Sin él
+> no se evalúa. Copia la [plantilla](../../../docs/plantillas/USO-IA.md) y lee la [política de uso de IA](../../../docs/uso-de-ia.md).
+<!-- uso-ia:fin -->
+
 ## Punto de partida
 
 | Archivo | Qué haces con él |

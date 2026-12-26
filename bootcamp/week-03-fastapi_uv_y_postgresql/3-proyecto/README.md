@@ -2,6 +2,12 @@
 
 Construyes el servicio que `centinela` vigilará durante el resto del bootcamp. **Tiempo:** 4 h.
 
+<!-- uso-ia:inicio -->
+> [!IMPORTANT]
+> **Declara el uso de IA.** Tu entrega incluye un archivo `USO-IA.md`, también si no usaste IA. Sin él
+> no se evalúa. Copia la [plantilla](../../../docs/plantillas/USO-IA.md) y lee la [política de uso de IA](../../../docs/uso-de-ia.md).
+<!-- uso-ia:fin -->
+
 ## Punto de partida
 
 Partes de tu proyecto de la semana 02, con sus 12 comprobaciones en verde y la etiqueta `week-02`. En `starter/` tienes:

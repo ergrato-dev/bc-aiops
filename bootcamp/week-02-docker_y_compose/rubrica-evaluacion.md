@@ -2,6 +2,13 @@
 
 Se aprueba con 70 de 100 y todas las comprobaciones automáticas en verde.
 
+<!-- uso-ia:inicio -->
+> [!IMPORTANT]
+> **Condición para evaluar:** la entrega incluye `USO-IA.md` completo, según la
+> [política de uso de IA](../../docs/uso-de-ia.md). Si falta, se devuelve sin nota y se puede corregir una vez. Ocultar
+> el uso de IA se trata como plagio. Declararlo no baja la nota.
+<!-- uso-ia:fin -->
+
 ## Conocimiento (30 puntos)
 
 Responde por escrito, con tus palabras y sin consultar. Cada respuesta vale 5 puntos: la mitad por el concepto y la mitad por aplicarlo a tu dominio.

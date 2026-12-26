@@ -2,6 +2,12 @@
 
 Construyes la primera versión de `centinela` para tu dominio: lee las alertas de un día y entrega una lista corta de incidentes, sin falsas alarmas y con su origen probable. **Tiempo:** 4 h.
 
+<!-- uso-ia:inicio -->
+> [!IMPORTANT]
+> **Declara el uso de IA.** Tu entrega incluye un archivo `USO-IA.md`, también si no usaste IA. Sin él
+> no se evalúa. Copia la [plantilla](../../../docs/plantillas/USO-IA.md) y lee la [política de uso de IA](../../../docs/uso-de-ia.md).
+<!-- uso-ia:fin -->
+
 ## Punto de partida
 
 En `starter/` tienes cinco archivos:
